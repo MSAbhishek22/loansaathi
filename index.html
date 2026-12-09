@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoanSaathi — Education loan, saaf shabdon me</title>
+<meta name="description" content="STEM students ke liye education-loan ka asli kharcha: EMI, moratorium interest, total cost aur salary safety — bina lender ke daave ke.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="#"><span class="mark">₹</span> Loan<em>Saathi</em></a>
+  <p class="top-note">Fix My Itch · STEM student loan clarity</p>
+  <a class="pill-link" href="#table">Saal-dar-saal table ↓</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Padhai ka loan · darr nahi, hisaab</p>
+    <h1>Loan kitna<br><span class="hl">asli me</span><br>padega?</h1>
+    <p class="lede">STEM course ke liye loan lene se pehle teen sawaal saaf karo — har mahine kitna jayega, kul byaaj kitna lagega, aur pehli salary par ye bojh kitna bhaari hoga. Koi lender ka daava nahi, bas tumhare numbers.</p>
+    <div class="verdict" id="verdict" aria-live="polite">
+      <div class="verdict-head"><span class="dot"></span><strong id="verdictLabel">—</strong><span class="ratio" id="verdictRatio"></span></div>
+      <ul id="verdictReasons"></ul>
+    </div>
+    <div class="stats">
+      <article class="stat big"><span>Har mahine EMI</span><strong id="emi">—</strong><small id="emiSub"></small></article>
+      <article class="stat"><span>Kul byaaj (total interest)</span><strong id="totalInterest">—</strong><small>moratorium + repayment</small></article>
+      <article class="stat"><span>Asli kul keemat</span><strong id="trueCost">—</strong><small>loan + saara byaaj</small></article>
+      <article class="stat marigold"><span>Moratorium me juda byaaj</span><strong id="moratoriumInterest">—</strong><small id="capitalisedSub"></small></article>
+      <article class="stat"><span>Prepayment se bachat</span><strong id="prepaySaving">—</strong><small id="prepaySub"></small></article>
+    </div>
+  </div>
+
+  <aside class="panel" aria-label="Loan details">
+    <div class="panel-head"><h2>Apne numbers daalo</h2><button id="reset" type="button">Sample wapas</button></div>
+    <p class="panel-sub">Sample pehle se bhara hai — badlo, sab turant badlega.</p>
+    <form id="form">
+      <label>Loan amount <span>kitna lena hai</span>
+        <div class="field"><i>₹</i><input id="amount" type="number" min="0" max="20000000" step="10000" value="1200000" inputmode="numeric"></div>
+        <input id="amountRange" type="range" min="100000" max="4000000" step="50000" value="1200000" aria-label="Loan amount slider">
+      </label>
+      <div class="two">
+        <label>Interest rate <span>saal ka %</span>
+          <div class="field"><input id="rate" type="number" min="0" max="30" step="0.1" value="10.5" inputmode="decimal"><i>%</i></div></label>
+        <label>Tenure <span>EMI kitne saal</span>
+          <div class="field"><input id="tenure" type="number" min="1" max="20" step="1" value="7" inputmode="numeric"><i>saal</i></div></label>
+      </div>
+      <div class="two">
+        <label>Moratorium <span>course + grace, mahine</span>
+          <div class="field"><input id="moratorium" type="number" min="0" max="84" step="1" value="24" inputmode="numeric"><i>mahine</i></div></label>
+        <label>Expected starting salary <span>haath me / mahina</span>
+          <div class="field"><i>₹</i><input id="salary" type="number" min="0" max="5000000" step="5000" value="60000" inputmode="numeric"></div></label>
+      </div>
+      <label>Extra prepayment <span>optional · har mahine EMI ke upar</span>
+        <div class="field"><i>₹</i><input id="prepayment" type="number" min="0" max="1000000" step="1000" value="5000" inputmode="numeric"></div>
+        <input id="prepayRange" type="range" min="0" max="30000" step="1000" value="5000" aria-label="Prepayment slider">
+      </label>
+    </form>
+    <div class="mountain-wrap">
+      <div class="mountain-head"><h3>Balance ka pahaad</h3><span id="mountainCap">har bar = ek saal ke baad bacha loan</span></div>
+      <canvas id="scene" aria-label="3D bars showing loan balance shrinking year by year"></canvas>
+      <p class="mountain-foot" id="mountainFoot"></p>
+    </div>
+  </aside>
+</section>
+
+<section class="explain">
+  <article><span>01</span><h3>Moratorium matlab muft nahi</h3><p>Course ke dauraan EMI nahi jaati, par byaaj chalta rehta hai. Yahan hum simple interest maan kar use loan me jod dete hain — isliye EMI us bade hue amount par banti hai. Tumhare sanction letter me jo likha hai, wahi final hai.</p></article>
+  <article><span>02</span><h3>Salary wala test</h3><p>EMI + prepayment salary ke 20% ke neeche ho to saans bachi rehti hai. 20–35% tight hai, usse upar ek jhatka bhaari pad sakta hai. Ye hamara andaaza hai, kisi bank ka rule nahi.</p></article>
+  <article><span>03</span><h3>Thoda extra, bada farak</h3><p>Har mahine thoda extra dene se EMI wahi rehti hai, loan jaldi khatm hota hai aur byaaj bachta hai. Upar slider ghuma kar dekho — par prepayment charges sanction letter me check karna.</p></article>
+</section>
+
+<section class="table-sec" id="table">
+  <div class="table-head"><div><p class="eyebrow dark">Saal-dar-saal</p><h2>Har saal balance<br>kitna bacha?</h2></div>
+  <p>Year 1 pehli EMI se shuru hota hai, moratorium ke baad. Shuru me EMI ka bada hissa byaaj hota hai, aakhir me principal — yehi reducing-balance ka khel hai.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Saal</th><th>Principal gaya</th><th>Byaaj gaya</th><th>Kul diya</th><th>Bacha balance</th><th aria-hidden="true"></th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+</section>
+
+<section class="limits">
+  <h2>Saaf baat — limits</h2>
+  <ul>
+    <li>Ye <strong>illustrative maths</strong> hai, loan offer ya approval nahi. Hum koi lender nahi hain aur kisi rate ka daava nahi karte.</li>
+    <li>Rates lender, course, co-applicant aur collateral par badalte hain; floating rate tenure ke beech me bhi badal sakta hai — yahan ek hi rate maana gaya hai.</li>
+    <li>Moratorium me simple interest maana hai aur poora loan shuru me mila maana hai; semester-wise disbursement par byaaj kam banta hai. Fees, insurance aur charges shamil nahi hain.</li>
+    <li>Final numbers hamesha apne sanction letter se milao.</li>
+  </ul>
+</section>
+</main>
+<footer><span>LoanSaathi</span><p>Numbers tumhare, faisla tumhara. Shanti se, hisaab se.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body></html>
